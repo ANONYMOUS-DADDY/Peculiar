@@ -1,1 +1,744 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>A Surprise for Sopurchi 🧡</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #080808;
+  color: white;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+:root {
+  --orange: #ff7900;
+  --gold: #ffb347;
+}
+
+#fireworks {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.page {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+}
+
+.container {
+  width: 100%;
+  max-width: 600px;
+  text-align: center;
+}
+
+.tag {
+  color: var(--orange);
+  letter-spacing: 5px;
+  font-size: 11px;
+  margin-bottom: 25px;
+  font-weight: bold;
+}
+
+h1 {
+  font-size: clamp(40px, 10vw, 75px);
+  line-height: 1.05;
+  font-weight: 900;
+  background: linear-gradient(120deg, #fff, #ff7900, #ffbd70);
+  -webkit-background-clip: text;
+  color: transparent;
+  margin-bottom: 20px;
+}
+
+.subtitle {
+  color: #bbb;
+  line-height: 1.8;
+  font-size: 15px;
+  margin-bottom: 30px;
+}
+
+.glow {
+  text-shadow: 0 0 20px #ff7900;
+}
+
+button {
+  background: linear-gradient(135deg, #ff7900, #ffae42);
+  border: none;
+  color: #090909;
+  padding: 15px 27px;
+  border-radius: 40px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 14px;
+  transition: .3s;
+  margin: 8px;
+}
+
+button:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 25px #ff7900;
+}
+
+.secondary {
+  background: transparent;
+  border: 1px solid var(--orange);
+  color: var(--orange);
+}
+
+.screen {
+  display: none;
+  animation: appear 1s ease;
+}
+
+.screen.active {
+  display: block;
+}
+
+@keyframes appear {
+  from {opacity:0; transform:translateY(20px);}
+  to {opacity:1; transform:translateY(0);}
+}
+
+.card {
+  background: rgba(255,255,255,.045);
+  border: 1px solid rgba(255,121,0,.35);
+  padding: 30px 22px;
+  border-radius: 22px;
+  margin-top: 25px;
+  box-shadow: 0 0 35px rgba(255,121,0,.08);
+}
+
+input {
+  width: 100%;
+  max-width: 320px;
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid #ff7900;
+  background: #151515;
+  color: white;
+  text-align: center;
+  outline: none;
+  font-size: 16px;
+  margin: 15px 0;
+}
+
+.message {
+  color: #ddd;
+  font-size: 15px;
+  line-height: 2;
+  margin-top: 20px;
+}
+
+.highlight {
+  color: var(--orange);
+  font-weight: bold;
+}
+
+.floating {
+  position: fixed;
+  bottom: -30px;
+  color: #ff7900;
+  opacity: .7;
+  pointer-events: none;
+  animation: floatUp linear forwards;
+  z-index: 3;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.words {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.word {
+  border: 1px solid #ff7900;
+  color: #ffb347;
+  padding: 9px 15px;
+  border-radius: 25px;
+  font-size: 12px;
+}
+
+footer {
+  color: #777;
+  font-size: 11px;
+  margin-top: 40px;
+  letter-spacing: 2px;
+}
+
+.letter {
+  text-align: left;
+}
+
+.letter h2 {
+  color: var(--orange);
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.letter p {
+  margin-bottom: 15px;
+  line-height: 1.9;
+  color: #ddd;
+  font-size: 14px;
+}
+
+.signature {
+  text-align: right;
+  color: var(--orange);
+  font-weight: bold;
+  margin-top: 25px;
+}
+
+.music-control {
+  position: fixed;
+  z-index: 5;
+  top: 15px;
+  right: 15px;
+}
+
+.music-control button {
+  padding: 11px 15px;
+  font-size: 12px;
+}
+
+#toast {
+  color: var(--orange);
+  min-height: 25px;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="music-control">
+  <button class="secondary" onclick="toggleMusic()" id="musicButton">
+    ♫ Play Music
+  </button>
+</div>
+
+<div class="page">
+<div class="container">
+
+<!-- SCREEN 1 -->
+<section class="screen active" id="home">
+
+<div class="tag">01 JANUARY · 2027</div>
+
+<h1>HEY,<br>PECULIAR! 🧡</h1>
+
+<p class="subtitle">
+A new year has begun, and somebody thought
+you deserved something a little different.
+<br><br>
+No, it's not money. 😂
+<br>
+But please, don't close this page yet.
+</p>
+
+<button onclick="startSurprise()">OPEN YOUR SURPRISE ✨</button>
+
+<footer>MADE WITH A LITTLE MISCHIEF · BY ANONYDAD</footer>
+
+</section>
+
+
+<!-- SCREEN 2 -->
+<section class="screen" id="unlock">
+
+<div class="tag">A LITTLE SECURITY CHECK 🔐</div>
+
+<h1>WAIT A MINUTE!</h1>
+
+<p class="subtitle">
+Before we proceed, prove that you're the
+actual Sopurchi Peculiar.
+</p>
+
+<div class="card">
+<p class="highlight">ENTER THE SECRET WORD</p>
+
+<input id="secretInput" placeholder="Your secret word..."
+autocomplete="off">
+
+<br>
+
+<button onclick="unlock()">UNLOCK MY SURPRISE 🔓</button>
+
+<p id="toast"></p>
+
+<p style="font-size:11px;color:#777;margin-top:15px">
+Hint: Something that describes your uniqueness. 🤭
+</p>
+</div>
+
+</section>
+
+
+<!-- SCREEN 3 -->
+<section class="screen" id="reveal">
+
+<div class="tag">WELCOME TO 2027 🧡</div>
+
+<h1>YOU MADE IT!</h1>
+
+<p class="subtitle">
+Welcome to another chapter, Miss Peculiar.
+<br>
+A whole new year of possibilities awaits you.
+</p>
+
+<div class="card">
+
+<h2 class="glow" style="color:#ff7900">
+2027 IS YOUR YEAR!
+</h2>
+
+<p class="message">
+More happiness. More growth.
+More beautiful memories.
+More answered prayers.
+<br><br>
+And of course, more opportunities
+to disturb everybody with your
+peculiar personality. 😂
+</p>
+
+<button onclick="showScreen('compliments')">
+WHAT ELSE? 👀
+</button>
+
+</div>
+</section>
+
+
+<!-- SCREEN 4 -->
+<section class="screen" id="compliments">
+
+<div class="tag">SOME TRUTHS ABOUT YOU</div>
+
+<h1>PECULIAR THINGS 🧡</h1>
+
+<p class="subtitle">
+A few things you should never forget.
+</p>
+
+<div class="words">
+<span class="word">Beautiful soul ✨</span>
+<span class="word">Fine girl 🤭</span>
+<span class="word">Sunshine ☀️</span>
+<span class="word">Peculiar one 🧡</span>
+<span class="word">Sweet personality</span>
+<span class="word">Trouble maker 😂</span>
+<span class="word">Unforgettable</span>
+<span class="word">Star girl 🌟</span>
+<span class="word">Special human</span>
+</div>
+
+<div class="card">
+<p class="message">
+You know what?
+<br><br>
+Some people just have a way of making
+ordinary moments interesting.
+<br><br>
+You're one of those people.
+<br><br>
+Don't let this compliment enter your head
+too much. We still need you to remain humble. 😂
+</p>
+
+<button onclick="showScreen('letter')">
+READ YOUR NEW YEAR LETTER 💌
+</button>
+</div>
+</section>
+
+
+<!-- SCREEN 5 -->
+<section class="screen" id="letter">
+
+<div class="tag">A MESSAGE FROM ANONYDAD</div>
+
+<h1>DEAR PECULIAR 🧡</h1>
+
+<div class="card letter">
+
+<h2>Happy New Year, Sopurchi!</h2>
+
+<p>
+As we step into 2027, I just want to take
+a moment to appreciate you.
+</p>
+
+<p>
+I'm genuinely glad to have you as a friend.
+You're one of those interesting people whose
+presence makes things a little more colourful.
+</p>
+
+<p>
+My prayer for you this year is that God
+blesses you beyond your expectations.
+May He guide your steps, grant you wisdom,
+open beautiful doors and give you peace
+in everything you do.
+</p>
+
+<p>
+May you experience genuine happiness,
+meet the right people, achieve your goals
+and have countless reasons to smile.
+</p>
+
+<p>
+Never forget how valuable you are.
+Keep shining, keep growing and keep being
+your wonderfully peculiar self.
+</p>
+
+<p>
+And please, reduce the fine-girl attitude
+small this year. We are begging. 😂🤭
+</p>
+
+<p>
+Thank you for being you.
+Here's to more laughter, good memories,
+beautiful achievements and an amazing 2027!
+</p>
+
+<div class="signature">
+ANONYDAD 🧡<br>
+<small>You Never Can Tell...</small>
+</div>
+
+</div>
+
+<button onclick="showScreen('final')">
+ONE LAST THING... 🎁
+</button>
+
+</section>
+
+
+<!-- SCREEN 6 -->
+<section class="screen" id="final">
+
+<div class="tag">THE FINAL SURPRISE</div>
+
+<h1>CHEERS TO 2027! 🥂</h1>
+
+<p class="subtitle">
+May this year be kinder, brighter,
+bigger and more beautiful than the last.
+</p>
+
+<div class="card">
+
+<div style="font-size:65px">🧡✨🎆</div>
+
+<h2 style="color:#ff7900;margin:20px 0">
+STAY PECULIAR!
+</h2>
+
+<p class="message">
+You are appreciated.
+You are celebrated.
+And you deserve beautiful things.
+<br><br>
+Have an absolutely amazing year!
+</p>
+
+<h2 style="margin-top:25px;color:#ff7900">
+HAPPY NEW YEAR!
+</h2>
+
+<p class="signature">
+— ANONYDAD
+</p>
+
+</div>
+
+<button onclick="showScreen('home')">
+REPLAY SURPRISE ↻
+</button>
+
+</section>
+
+</div>
+</div>
+
+
+<script>
+
+// ==================================
+// CUSTOM SETTINGS
+// ==================================
+
+const SECRET_WORD = "PECULIAR2027";
+
+// Change this to any secret word you want.
+
+// ==================================
+// SCREEN NAVIGATION
+// ==================================
+
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function startSurprise() {
+  startMusic();
+  showScreen("unlock");
+}
+
+function unlock() {
+  const input = document.getElementById("secretInput").value.trim();
+
+  if (input.toUpperCase() === SECRET_WORD) {
+    document.getElementById("toast").textContent =
+      "Access granted! Welcome, Peculiar! 🧡";
+
+    celebrate();
+
+    setTimeout(() => showScreen("reveal"), 1000);
+  } else {
+    document.getElementById("toast").textContent =
+      "Wrong word! Try again, Miss Peculiar. 😂";
+  }
+}
+
+document.getElementById("secretInput").addEventListener("keydown", e => {
+  if (e.key === "Enter") unlock();
+});
+
+
+// ==================================
+// FLOATING WORDS
+// ==================================
+
+const floatingWords = [
+  "Peculiar 🧡",
+  "Fine girl 🤭",
+  "Sunshine ☀️",
+  "Beautiful soul",
+  "Star girl ✨",
+  "Happy 2027!",
+  "Sweet human",
+  "Trouble maker 😂",
+  "Special one"
+];
+
+function createFloating() {
+  const item = document.createElement("div");
+
+  item.className = "floating";
+  item.textContent =
+    floatingWords[Math.floor(Math.random() * floatingWords.length)];
+
+  item.style.left = Math.random() * 95 + "vw";
+  item.style.fontSize = (12 + Math.random() * 12) + "px";
+  item.style.animationDuration = (7 + Math.random() * 6) + "s";
+
+  document.body.appendChild(item);
+
+  setTimeout(() => item.remove(), 14000);
+}
+
+setInterval(createFloating, 1200);
+
+
+// ==================================
+// BACKGROUND CELEBRATION MUSIC
+// Generated with Web Audio API
+// ==================================
+
+let audioContext;
+let musicPlaying = false;
+let musicTimer;
+let noteIndex = 0;
+
+const melody = [
+  523.25, 659.25, 783.99, 659.25,
+  587.33, 698.46, 880, 698.46,
+  523.25, 659.25, 783.99, 1046.5,
+  880, 783.99, 659.25, 523.25
+];
+
+function playNote(frequency) {
+  if (!audioContext || !musicPlaying) return;
+
+  const oscillator = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  oscillator.type = "sine";
+  oscillator.frequency.value = frequency;
+
+  gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(
+    0.055, audioContext.currentTime + 0.05
+  );
+  gain.gain.exponentialRampToValueAtTime(
+    0.0001, audioContext.currentTime + 0.6
+  );
+
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+
+  oscillator.start();
+  oscillator.stop(audioContext.currentTime + 0.65);
+}
+
+function startMusic() {
+  if (musicPlaying) return;
+
+  audioContext = audioContext ||
+    new (window.AudioContext || window.webkitAudioContext)();
+
+  audioContext.resume();
+
+  musicPlaying = true;
+
+  musicTimer = setInterval(() => {
+    playNote(melody[noteIndex % melody.length]);
+    noteIndex++;
+  }, 420);
+
+  document.getElementById("musicButton").textContent =
+    "♫ Pause Music";
+}
+
+function stopMusic() {
+  musicPlaying = false;
+  clearInterval(musicTimer);
+
+  document.getElementById("musicButton").textContent =
+    "♫ Play Music";
+}
+
+function toggleMusic() {
+  if (musicPlaying) {
+    stopMusic();
+  } else {
+    startMusic();
+  }
+}
+
+
+// ==================================
+// FIREWORKS ENGINE
+// ==================================
+
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+
+resize();
+window.addEventListener("resize", resize);
+
+function burst(x,y) {
+  for (let i = 0; i < 55; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = Math.random() * 4 + 1;
+
+    particles.push({
+      x,y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      life: 80,
+      size: Math.random() * 3 + 1
+    });
+  }
+}
+
+function animate() {
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  particles.forEach((p,i) => {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.025;
+    p.life--;
+
+    ctx.fillStyle = `rgba(255,${100 + Math.random()*100},0,${p.life/80})`;
+
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+    ctx.fill();
+
+    if (p.life <= 0) particles.splice(i,1);
+  });
+
+  requestAnimationFrame(animate);
+}
+
+animate();
+
+function celebrate() {
+  for (let i = 0; i < 9; i++) {
+    setTimeout(() => {
+      burst(
+        Math.random() * canvas.width,
+        Math.random() * canvas.height * 0.7
+      );
+    }, i * 250);
+  }
+}
+
+setInterval(() => {
+  if (Math.random() > 0.5) {
+    burst(
+      Math.random() * canvas.width,
+      Math.random() * canvas.height * 0.55
+    );
+  }
+}, 2200);
+
+</script>
+
+</body>
+</html>
+
